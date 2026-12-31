@@ -78,7 +78,7 @@
     <h1>Privacy Policy</h1>
     <p class="updated">Lens Ledger (<code>app.lensledger</code>) &middot; Last updated: 31 December 2026</p>
 
-    <p>Lens Ledger measures the photos already on your phone to show whether software updates or age changed your camera. This happens on your phone. Your photos, their details and the measurements are not sent to the developer or anyone else. The developer runs no server for this app, and it has no ads, no analytics, no crash reporting and no accounts.</p>
+    <p>Lens Ledger measures the photos already on your phone to show whether software updates or age changed your camera. This happens on your phone, and your photos never leave it. If you turn on comparing with other phones, the app sends a summary of how much each check changed (section 5). That is off until you turn it on. The app has no ads, no analytics, no crash reporting and no accounts.</p>
 
     <h2>1. What the app reads</h2>
     <ul>
@@ -92,7 +92,7 @@
       <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>): optional. Shows scan progress and tells you when a camera's result changes.</li>
       <li><strong>Running in the background</strong> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>WAKE_LOCK</code>): lets a scan finish while you use other apps.</li>
       <li><strong>Start after restart</strong> (<code>RECEIVE_BOOT_COMPLETED</code>): notices a system update and keeps the optional overnight scan scheduled.</li>
-      <li><strong>Internet, network state and billing</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code>): added by Google Play Billing for the optional Tip Jar. Photo analysis does not use the internet.</li>
+      <li><strong>Internet, network state and billing</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code>): used only while comparing with other phones is on, and by Google Play Billing for the optional Tip Jar. Photo analysis does not use the internet.</li>
     </ul>
 
     <h2>3. Where results are kept</h2>
@@ -107,19 +107,31 @@
       <li><strong>Timeline backup:</strong> your update timeline, including titles and notes you typed.</li>
     </ul>
 
-    <h2>5. Tips and Google Play Billing</h2>
+    <h2>5. Comparing with other phones (optional)</h2>
+    <p>This is off until you turn it on. It shows whether other phones of your model changed too. While it is on, the app sends the following at most once a week, and you can read the exact data in the app under “What is sent”:</p>
+    <ul>
+      <li>your phone's model, region (such as India or Europe), Android version, security patch month and software build, and the app version;</li>
+      <li>for each camera and check, how much it changed at each big update and per year, how sure that is, and from how many photos;</li>
+      <li>a random ID made when you turn this on, so that your phone counts once and its results can be replaced or deleted.</li>
+    </ul>
+    <p>It never sends photos, places, file names, the dates of photos, notes you typed, your name or your accounts.</p>
+    <p>The data is kept in the developer's database at Cloudflare, which processes it for the developer under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>. Cloudflare handles your internet address to deliver the request, as with any website. The developer's server uses it for a moment to limit repeated requests and does not store it. The ID is stored only in scrambled form (a hash).</p>
+    <p>Other people see only averages over at least 10 phones of the same model. The data is not sold and is not used for ads.</p>
+    <p>Turning the comparison off deletes what your phone sent, as soon as there is a connection. Otherwise it is deleted two years after the last time your phone sent something. Turn it off before you uninstall: afterwards there is no way to tell which results were yours.</p>
+
+    <h2>6. Tips and Google Play Billing</h2>
     <p>Tips are optional and unlock nothing. Google Play handles the payment under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Lens Ledger receives a purchase token to complete the tip. It never sees your card details.</p>
 
-    <h2>6. Deleting your data</h2>
-    <p>Clear the app's storage in Android settings, or uninstall the app. Removing a folder you added also deletes the results of its photos. A copy in an Android backup is deleted through your Google account.</p>
+    <h2>7. Deleting your data</h2>
+    <p>To delete what you shared for comparing, turn the comparison off first (section 5). Then clear the app's storage in Android settings, or uninstall the app. Removing a folder you added also deletes the results of its photos. A copy in an Android backup is deleted through your Google account.</p>
 
-    <h2>7. Children's privacy</h2>
-    <p>Lens Ledger does not collect personal information from anyone, including children.</p>
+    <h2>8. Children's privacy</h2>
+    <p>Lens Ledger is not aimed at children and does not ask anyone for a name, contact details or an account.</p>
 
-    <h2>8. Changes to this policy</h2>
+    <h2>9. Changes to this policy</h2>
     <p>If the app changes how it handles data, this page will be updated with a new date.</p>
 
-    <h2>9. Contact</h2>
+    <h2>10. Contact</h2>
     <p>Questions about this policy: <a href="mailto:quietlabsclub@gmail.com">quietlabsclub@gmail.com</a>.</p>
 
     <footer>
