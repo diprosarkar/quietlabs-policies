@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — OnePlus Hub</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8f4;
+      --ink: #1f1e1b;
+      --muted: #66625a;
+      --line: #e2ddd3;
+      --accent: #3d5a45;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161614;
+        --ink: #ece9e1;
+        --muted: #a39e93;
+        --line: #2d2c28;
+        --accent: #90b89a;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 32px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 32px 0 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    p, li {
+      font-size: 1rem;
+      margin: 0 0 12px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    code {
+      font-size: 0.9em;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">OnePlus Hub (<code>app.oneplushub</code>) &middot; Last updated: 31 December 2026</p>
+
+    <p>OnePlus Hub is a local-only Android companion app for the OnePlus Hub 5G Router (CTD05). It talks directly to your router over your local Wi-Fi network. It does not send your router data, SIM SMS messages, connected devices or usage history to the developer or any cloud service. The developer runs no server for this app, and it has no ads, no analytics, no crash reporting and no accounts.</p>
+
+    <h2>1. What the app accesses</h2>
+    <ul>
+      <li><strong>Router data on your local network:</strong> signal metrics, Wi-Fi and LAN settings, connected devices, mesh node status, monthly usage counters and SIM SMS messages stored on your router. This data is fetched directly from your router and displayed on your phone.</li>
+      <li><strong>Router login credentials:</strong> stored only on your phone, encrypted with the Android Keystore, so the app can reconnect automatically to your router.</li>
+      <li><strong>Biometric lock (optional):</strong> uses Android's system <code>BiometricPrompt</code> to lock the app. The app never reads or stores your fingerprint or face data.</li>
+    </ul>
+
+    <h2>2. Permissions</h2>
+    <ul>
+      <li><strong>Internet and network state</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): used to communicate with your router on your local network and to run diagnostic tests you start (such as connectivity check, ping, traceroute or speed test).</li>
+      <li><strong>Wi-Fi state</strong> (<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>): used to detect your Wi-Fi connection status and support router Wi-Fi features.</li>
+      <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>): optional. Used for smart alerts such as new SIM SMS/OTP (with a one-tap copy action), new unknown Wi-Fi devices, quota warnings, 5G to 4G drops and offline mesh nodes.</li>
+      <li><strong>Vibrate</strong> (<code>VIBRATE</code>): optional haptic feedback when finding the best signal peak in Signal Finder.</li>
+    </ul>
+
+    <h2>3. Where data is kept</h2>
+    <p>Preferences, device nicknames/categories, alert history and usage history are stored locally in the app's private storage on your phone. Android cloud backup is disabled (<code>allowBackup="false"</code>) for this app.</p>
+
+    <h2>4. Diagnostics and files you choose to share</h2>
+    <p>When you tap Share to export a diagnostics report or feedback archive, the app creates the file only for that action and lets you choose which app receives it (for example, email or messaging). Nothing is sent automatically.</p>
+
+    <h2>5. Deleting your data</h2>
+    <p>Clear the app's storage in Android settings, or uninstall the app. This removes all saved router credentials, preferences and history from your phone.</p>
+
+    <h2>6. Children's privacy</h2>
+    <p>OnePlus Hub does not collect personal information from anyone, including children.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>If the app changes how it handles data, this page will be updated with a new date.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions about this policy: <a href="mailto:quietlabsclub@gmail.com">quietlabsclub@gmail.com</a>.</p>
+
+    <footer>
+      <a href="/oneplus-hub/">&larr; OnePlus Hub</a>
+    </footer>
+  </main>
+</body>
+</html>

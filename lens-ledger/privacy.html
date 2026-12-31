@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Lens Ledger</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8f4;
+      --ink: #1f1e1b;
+      --muted: #66625a;
+      --line: #e2ddd3;
+      --accent: #3d5a45;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161614;
+        --ink: #ece9e1;
+        --muted: #a39e93;
+        --line: #2d2c28;
+        --accent: #90b89a;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 32px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 32px 0 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    p, li {
+      font-size: 1rem;
+      margin: 0 0 12px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    code {
+      font-size: 0.9em;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Lens Ledger (<code>app.lensledger</code>) &middot; Last updated: 31 December 2026</p>
+
+    <p>Lens Ledger measures the photos already on your phone to show whether software updates or age changed your camera. This happens on your phone. Your photos, their details and the measurements are not sent to the developer or anyone else. The developer runs no server for this app, and it has no ads, no analytics, no crash reporting and no accounts.</p>
+
+    <h2>1. What the app reads</h2>
+    <ul>
+      <li><strong>Photos</strong> (<code>READ_MEDIA_IMAGES</code>, or <code>READ_EXTERNAL_STORAGE</code> on Android 12 and older): images in your camera folder (<code>DCIM</code>, except screenshots) and in any folder you add. The app reads the picture and the details saved with it, such as date, camera model, lens, ISO, shutter speed, zoom, mode and size. It does not read or store location tags. It never changes or deletes your photos.</li>
+      <li><strong>Phone and software details:</strong> phone model, Android version, build and security patch, region, and when the camera app was last updated. These build the update timeline.</li>
+      <li><strong>Country:</strong> the country of your SIM, network or language settings, read only when you create a study export.</li>
+    </ul>
+
+    <h2>2. Other permissions</h2>
+    <ul>
+      <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>): optional. Shows scan progress and tells you when a camera's result changes.</li>
+      <li><strong>Running in the background</strong> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>WAKE_LOCK</code>): lets a scan finish while you use other apps.</li>
+      <li><strong>Start after restart</strong> (<code>RECEIVE_BOOT_COMPLETED</code>): notices a system update and keeps the optional overnight scan scheduled.</li>
+      <li><strong>Internet, network state and billing</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code>): added by Google Play Billing for the optional Tip Jar. Photo analysis does not use the internet.</li>
+    </ul>
+
+    <h2>3. Where results are kept</h2>
+    <p>Measurements, the update timeline, your notes and your settings are kept in the app's private storage on your phone. Reference shots you take in the app are kept there too.</p>
+    <p>If Android backup is turned on for your phone, Android may store a copy of the app's data in your own Google account. Google and your phone manage that backup. The developer cannot see it.</p>
+
+    <h2>4. Files you choose to share</h2>
+    <p>The app creates these only when you tap Save or Share, and you decide where they go:</p>
+    <ul>
+      <li><strong>Study export:</strong> a random ID for this installation, the app version, phone model, two-letter country code, the update timeline, and for each photo the day it was taken, its camera settings and its measurements. It holds no photos, file names, folders, locations, exact times or notes you typed.</li>
+      <li><strong>Summary card:</strong> a picture with your results. It holds no photos.</li>
+      <li><strong>Timeline backup:</strong> your update timeline, including titles and notes you typed.</li>
+    </ul>
+
+    <h2>5. Tips and Google Play Billing</h2>
+    <p>Tips are optional and unlock nothing. Google Play handles the payment under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Lens Ledger receives a purchase token to complete the tip. It never sees your card details.</p>
+
+    <h2>6. Deleting your data</h2>
+    <p>Clear the app's storage in Android settings, or uninstall the app. Removing a folder you added also deletes the results of its photos. A copy in an Android backup is deleted through your Google account.</p>
+
+    <h2>7. Children's privacy</h2>
+    <p>Lens Ledger does not collect personal information from anyone, including children.</p>
+
+    <h2>8. Changes to this policy</h2>
+    <p>If the app changes how it handles data, this page will be updated with a new date.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions about this policy: <a href="mailto:quietlabsclub@gmail.com">quietlabsclub@gmail.com</a>.</p>
+
+    <footer>
+      <a href="/lens-ledger/">&larr; Lens Ledger</a>
+    </footer>
+  </main>
+</body>
+</html>

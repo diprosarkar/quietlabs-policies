@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Quiet Shelf</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8f4;
+      --ink: #1f1e1b;
+      --muted: #66625a;
+      --line: #e2ddd3;
+      --accent: #3d5a45;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161614;
+        --ink: #ece9e1;
+        --muted: #a39e93;
+        --line: #2d2c28;
+        --accent: #90b89a;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 32px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 32px 0 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    p, li {
+      font-size: 1rem;
+      margin: 0 0 12px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    code {
+      font-size: 0.9em;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Quiet Shelf (<code>app.quietshelf</code>) &middot; Last updated: 19 December 2026</p>
+
+    <p>Quiet Shelf is a minimalist Android launcher, bookshelf, and reader. It is designed to keep your books and reading activity on your device. Quiet Shelf does not operate a developer-run backend server, does not run advertising SDKs, and does not sell or share your personal data.</p>
+
+    <h2>1. Data Stored on Your Device</h2>
+    <p>Your library metadata, books, reading progress, bookmarks, notes, private shelf PIN settings, and launcher preferences are stored locally on your device.</p>
+
+    <h2>2. Permissions Used by Quiet Shelf</h2>
+    <ul>
+      <li><strong>Installed app listing (<code>&lt;queries&gt;</code> for launcher entries):</strong> Used solely to display apps you can open from the launcher. Quiet Shelf does not upload your app list anywhere.</li>
+      <li><strong>Internet &amp; Wi-Fi state (<code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>):</strong> Used only when you choose to connect to a personal Calibre server or OPDS book catalogue (including local home-network servers over HTTP or HTTPS).</li>
+      <li><strong>Do Not Disturb access (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Optional. Used only if you enable Do Not Disturb while reading in Settings.</li>
+      <li><strong>Request uninstall (<code>REQUEST_DELETE_PACKAGES</code>):</strong> Used from Settings &rarr; Plugins to let you remove optional plugins. Android always asks you to confirm each uninstall.</li>
+    </ul>
+
+    <h2>3. Android Auto Backup</h2>
+    <p>Quiet Shelf allows Android Auto Backup (<code>allowBackup="true"</code>). Depending on your device settings, Android may back up app preferences and data to your personal Google account. That backup is managed directly by Google and your device operating system; we cannot access it.</p>
+
+    <h2>4. Purchases &amp; Google Play Billing</h2>
+    <p>If you purchase an optional plan or unlock through Google Play, payment processing is handled entirely by Google Play. Quiet Shelf never receives or stores your payment card details. Purchase tokens are checked to verify entitlement to paid features.</p>
+
+    <h2>5. Optional Plugins</h2>
+    <p>Optional Quiet Shelf plugins are separate Android apps that communicate with Quiet Shelf locally on your device. If you choose to install and use a plugin, it may request additional permissions strictly for its feature, such as:</p>
+    <ul>
+      <li><strong>Internet access</strong> when you look up book details, definitions, or free online catalogues from plugins like Library tools, Reading extras, or Get books.</li>
+      <li><strong>Camera access (<code>CAMERA</code>)</strong> when you scan a QR code to pair devices or transfer links.</li>
+      <li><strong>Calendar access (<code>READ_CALENDAR</code>)</strong> in the Home &amp; lock screen plugin to display upcoming events on your home screen.</li>
+      <li><strong>Secure settings (<code>WRITE_SECURE_SETTINGS</code>)</strong> in the Phone controls plugin only if you manually grant it via ADB for whole-screen grayscale mode.</li>
+    </ul>
+    <p>Third-party catalogues or websites that you actively choose to browse or query are governed by their own privacy policies.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>Quiet Shelf does not knowingly collect personal information from children or any other users on a developer server.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>If Quiet Shelf adds features that change how data is handled, this page will be updated with a new date.</p>
+
+    <h2>8. Contact</h2>
+    <p>If you have questions about this privacy policy, email <a href="mailto:quietlabsclub@gmail.com">quietlabsclub@gmail.com</a>.</p>
+
+    <footer>
+      <a href="/quiet-shelf/">&larr; Quiet Shelf</a>
+    </footer>
+  </main>
+</body>
+</html>
