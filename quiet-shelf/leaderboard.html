@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beta leaderboard — Quiet Shelf</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8f4;
+      --ink: #1f1e1b;
+      --muted: #66625a;
+      --line: #e2ddd3;
+      --accent: #3d5a45;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161614;
+        --ink: #ece9e1;
+        --muted: #a39e93;
+        --line: #2d2c28;
+        --accent: #90b89a;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    p {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+    section {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 0;
+    }
+    .links a {
+      margin-right: 20px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px 10px 0;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    th {
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    td:first-child, th:first-child {
+      width: 3.5em;
+      color: var(--muted);
+    }
+    td:last-child, th:last-child {
+      width: 4.5em;
+      padding-right: 0;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    tr.last-winner td {
+      border-bottom: 2px solid var(--accent);
+    }
+    li {
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    ul {
+      margin: 0 0 28px;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Beta bug hunt</h1>
+    <p>Points for verified bug reports. The 25 testers with the most points get a free Lifetime unlock of Quiet Shelf.</p>
+    <div id="board" aria-live="polite"><p>Loading the leaderboard…</p></div>
+    <noscript><p>This page needs JavaScript. You can also read the <a href="/quiet-shelf/leaderboard.csv">plain list</a>.</p></noscript>
+    <section>
+      <h2>Points</h2>
+      <ul>
+        <li>5 points: a crash or data loss, with steps to reproduce</li>
+        <li>3 points: a reproducible functional bug</li>
+        <li>1 point: an accepted suggestion or typo</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Taking part</h2>
+      <p>In Quiet Shelf, open Settings → Help &amp; about → Beta bug hunt → Report a bug. Only the name you choose is shown here, never your email address. To change or remove it, email us.</p>
+    </section>
+    <footer>Contact: <a href="mailto:quietlabsclub@gmail.com">quietlabsclub@gmail.com</a><br><a href="/quiet-shelf/">Quiet Shelf</a> &middot; <a href="/quiet-shelf/privacy">Privacy policy</a></footer>
+  </main>
+  <script>
+    // The list is in leaderboard.csv: one "name,points" on each line
+    const WINNERS = 25;
+    const board = document.getElementById("board");
+    const say = (text) => { const p = document.createElement("p"); p.textContent = text; board.replaceChildren(p); };
+    const row = (cells, tag) => {
+      const tr = document.createElement("tr");
+      cells.forEach((c) => { const el = document.createElement(tag); if (tag === "th") el.scope = "col"; el.textContent = c; tr.append(el); });
+      return tr;
+    };
+    fetch("/quiet-shelf/leaderboard.csv", { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((text) => {
+        const people = text.split(/\r?\n/).map((line) => {
+          const cut = line.lastIndexOf(",");
+          const name = line.slice(0, Math.max(cut, 0)).trim().replace(/^"(.*)"$/, "$1").replace(/""/g, '"');
+          const points = line.slice(cut + 1).trim();
+          // An email address is never shown, even if one ends up in the list by mistake
+          return { name: /\S@\S/.test(name) ? "Tester" : name, points: /^\d+$/.test(points) ? Number(points) : 0 };
+        }).filter((p) => p.name && p.points > 0).sort((a, b) => b.points - a.points);
+        if (!people.length) return say("No points yet. The first verified report starts the list.");
+        const table = document.createElement("table");
+        const head = document.createElement("thead"), body = document.createElement("tbody");
+        head.append(row(["Place", "Name", "Points"], "th"));
+        people.forEach((p, i) => {
+          // The same points share a place
+          p.place = i && people[i - 1].points === p.points ? people[i - 1].place : i + 1;
+          const tr = row([p.place, p.name, p.points], "td");
+          if (i === WINNERS - 1 && people.length > WINNERS) tr.className = "last-winner";
+          body.append(tr);
+        });
+        table.append(head, body);
+        board.replaceChildren(table);
+      })
+      .catch(() => say("The leaderboard couldn't be loaded. Please try again later."));
+  </script>
+</body>
+</html>
