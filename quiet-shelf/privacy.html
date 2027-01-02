@@ -76,7 +76,7 @@
 <body>
   <main>
     <h1>Privacy Policy</h1>
-    <p class="updated">Quiet Shelf (<code>app.quietshelf</code>) &middot; Last updated: 1 January 2027</p>
+    <p class="updated">Quiet Shelf (<code>app.quietshelf</code>) &middot; Last updated: 2 January 2027</p>
 
     <p>Quiet Shelf is a minimalist Android launcher, bookshelf, and reader. It is designed to keep your books and reading activity on your device. Quiet Shelf does not operate a developer-run backend server, does not run advertising SDKs, and does not sell or share your personal data.</p>
 
@@ -89,7 +89,8 @@
       <li><strong>Internet &amp; Wi-Fi state (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>):</strong> Used when you choose to connect to a personal Calibre server or OPDS book catalogue (including local home-network servers over HTTP or HTTPS), to sync with your own paired devices over Wi-Fi (see section 3), and by Google Play's billing library (see section 5).</li>
       <li><strong>Do Not Disturb access (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Optional. Used only if you enable Do Not Disturb while reading in Settings.</li>
       <li><strong>Request uninstall (<code>REQUEST_DELETE_PACKAGES</code>):</strong> Used from Settings &rarr; Plugins to let you remove optional plugins. Android always asks you to confirm each uninstall.</li>
-      <li><strong>Set wallpaper (<code>SET_WALLPAPER</code>):</strong> Used only if you choose a plain wallpaper behind Home.</li>
+      <li><strong>Set wallpaper (<code>SET_WALLPAPER</code>):</strong> Used only if you choose a plain colour or your own picture behind Home. A picture you choose is picked through Android&rsquo;s photo picker, so Quiet Shelf sees only that one picture; its copy stays on your device.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Optional. Asked for only if you tap &ldquo;Come back later&rdquo; in the setup guide, to show a silent reminder that leads back to it. Quiet Shelf sends no other notifications.</li>
     </ul>
 
     <h2>3. Sync Between Your Devices</h2>
